@@ -6,8 +6,12 @@
 % Source map: ../../Literature/review-matrix.md (evidence and page/figure locations); the paragraph outline was removed 20 Nov (git history).
 
 This chapter reviews the literature on which the present work builds.
+% Search paragraph (student's OK, 26 Nov). Counts from build/main.bbl via Zotero tags CN/INT/lang-zh (26 Nov: 73 cited, 39 CN,
+% 31 INT, 3 untagged; 6 Chinese-language) -> recount when chapters 1, 4, 5 are written; same numbers go on the form V202401.
+The literature was collected in November 2026 through a broad search of the international journal literature, followed by targeted searches for specific open questions, backward searches in the reference lists of recent reviews and a search of the Chinese database CNKI for Chinese-language theses and reviews.
+Of the 73 sources cited in this proposal, 39 come from groups in China, six of them in Chinese.
 It narrows from the zinc metal anode and its failure processes (Section~\ref{sec:zn-anode}) to separators as one way of addressing them (Section~\ref{sec:separators}) and to the methods used to simulate zinc deposition and separators (Section~\ref{sec:simulation}).
-Section~\ref{sec:nanodiamonds} turns to nanodiamonds as the separator modifier studied here, and Section~\ref{sec:starting-point} introduces the nanodiamond-modified glass fibre separator developed in the host group, which is the direct starting point of this work.
+Section~\ref{sec:nanodiamonds} turns to nanodiamonds as the separator modifier studied here, and Section~\ref{sec:starting-point} introduces the nanodiamond-modified glass fibre separator developed in the research group in which this work is carried out, which is the direct starting point of this work.
 Section~\ref{sec:gap} summarises the research gap and states how this work addresses it.
 
 \section{Aqueous zinc-ion batteries and the zinc anode problem}
@@ -40,7 +44,6 @@ The pH rise at the interface has been observed directly by fluorescence microsco
 The same study also found that the pH rise can protect the anode.
 At high current densities and small plated capacities, the steep pH gradient led to the rapid formation of a uniform interphase that suppressed hydrogen evolution and raised the CE, an advantage that diminished at larger capacities\cite{rana_interfacial_2025}.
 Whether the local pH rise harms or protects the anode therefore depends on the operating conditions.
-A continuum model that couples HER, the local pH and the precipitation of by-products at a zinc anode in ZnSO$_4$ has not been found in the literature reviewed here.
 
 Strategies to stabilise the zinc anode act in the electrolyte and its additives, at the anode surface and the current collector, or in the separator\cite{rana_electroanalytical_2025}.
 At the electrode, for example, a graphene coating that matches the basal plane of zinc makes zinc deposit as flat plates parallel to the surface\cite{zheng_reversible_2019}.
@@ -53,7 +56,6 @@ Separator studies that report less hydrogen evolution or corrosion therefore hav
 The cycle life and CE of zinc cells depend strongly on the test conditions, above all on the fraction of the zinc that is cycled (zinc utilisation, or depth of discharge, DOD), on the current density and on the areal capacity.
 In full cells with the low cathode loadings common in the literature, less than \SI{1}{\percent} of a typical \SI{100}{\um} zinc foil is cycled, so that zinc is present in large excess.
 Near-perfect CE values and high energy densities calculated from the cathode mass alone therefore say little about practical cells\cite{li_toward_2022}.
-Symmetric-cell tests of separators, too, can cycle only a few per cent of the zinc (own calculation for two studies that state the zinc thickness)\cite{sun_janus_2023,kim_mechanically_2025}.
 In one system, raising the zinc utilisation from below \SI{1}{\percent} to about \SI{3}{\percent} shortened the life of Zn$\|$Cu cells roughly fivefold\cite{dong_towards_2022}, and with thin zinc foils the efficiency actually achieved per cycle can lie far below the reported CE\cite{wu_zinc-anode_2024}.
 Reported cycle lives are therefore comparable only between cells tested under the same conditions.
 For the present work, the reference that the model has to explain is accordingly the comparison of cells with the plain and with the modified separator under identical conditions, and the simulations are set up at the experimental operating point of \SI{2}{mA.cm^{-2}} and \SI{1}{mAh.cm^{-2}} (Section~\ref{sec:starting-point}).
@@ -76,11 +78,16 @@ The work begins with symmetric Zn$\|$Zn cells, in which no cathode processes ove
 % static coating not compatible with continuous production); nian_advancements_2025 p. 652 (thinner than 20 um with mechanical
 % strength; thickness lowers energy density); liu_functional_2024 outlook (1) (thickness-strength trade-off).
 
-A separator keeps the electrodes apart while the electrolyte in its pores carries the ionic current, and for zinc cells it should in addition offer a low transport resistance and a high Zn$^{2+}$ transference number $t_+$, remain stable in the electrolyte and withstand growing zinc dendrites\cite{gu_role_2025}.
+% 2 Dec (student's OK): opening oriented on the student's bachelor thesis (design compromise). Nian txt p. 53: "increasing porosity
+% can enhance ion conductivity but may reduce mechanical strength; increasing thickness can improve mechanical performance but will
+% lower energy density"; p. 106: thickness "confers improved resistance to dendrite penetration". Gu: high t+, stability.
+A separator isolates the electrodes electrically while remaining permeable to ions, since the electrolyte in its pores carries the ionic current.
+Its design is a compromise between transport and mechanical safety: a higher porosity raises the ionic conductivity but lowers the strength, and a thicker separator resists dendrites better but lowers the energy density\cite{nian_advancements_2025}.
+For zinc cells, a separator should in addition offer a high Zn$^{2+}$ transference number $t_+$ and remain stable in the aqueous electrolyte\cite{gu_role_2025}.
 The standard choice in laboratory cells is glass microfibre filters such as the widely used Whatman grades, owing to their good wettability, high porosity and ionic conductivity and their chemical stability\cite{liu_functional_2024,gu_role_2025}.
 These filters, however, were designed for filtration rather than for batteries\cite{cytiva_laboratory_2025,gu_role_2025}.
 Their non-uniform pores lead to a heterogeneous Zn$^{2+}$ flux\cite{gu_role_2025,fang_composite_2026}, their fibres are only weakly bonded and loosen in the electrolyte\cite{gu_role_2025,kim_mechanically_2025}, and they are more than \SI{250}{\um} thick\cite{hansen_role_2023,cytiva_laboratory_2025}.
-In a systematic comparison of four grades in a zinc triflate electrolyte, 79 of 80 symmetric cells failed with a sudden voltage drop that points to an internal short circuit by zinc dendrites.
+In a systematic comparison of four Whatman grades used as separators in symmetric zinc cells with a zinc triflate electrolyte, 79 of 80 cells failed with a sudden voltage drop that points to an internal short circuit by zinc dendrites.
 Smaller pores delayed this failure by keeping zinc from depositing within the pores, and thicker separators delayed it as well, though with a larger scatter between cells\cite{hansen_role_2023}.
 A result obtained with a GF separator is therefore defined only together with the grade and thickness used.
 
@@ -97,15 +104,16 @@ During plating, Zn$^{2+}$ must make up for this share by diffusion, so that its 
 The time at which it reaches zero, Sand's time\cite{sand_concentration_1901}, is widely used to predict the onset of dendrite growth, and a higher $t_+$ lengthens it\cite{yang_dendrite_2025}.
 % Sand 1901 checked 25 Nov: original derivation with Hittorf's transport number and the i*sqrt(t) bound (CuSO4 + H2SO4); the dendrite use is Yang 2025's.
 Tests at low current densities and areal capacities are often underlimiting, that is, free of mass-transport limitation\cite{rana_electroanalytical_2025}.
-For \SI{2}{M} ZnSO$_4$ at \SI{2}{mA.cm^{-2}}, for example, the surface concentration would reach zero only after about \SI{40}{h} of continuous plating (own estimate with the Sand equation as given in\cite{yang_dendrite_2025} and bulk data\cite{albright_mutual_1975,purser_transference_1951}), whereas each plating step at \SI{1}{mAh.cm^{-2}} lasts half an hour before the current is reversed.
-Even a rise of $t_+$ from 0.13 to 0.45, as reported for a nanodiamond-modified separator\cite{zhang_modulating_2024,zhang_qiuxia_2025}, would only lengthen this time from about \SI{35}{h} to \SI{88}{h} (own estimate).
+Applying the Sand equation\cite{yang_dendrite_2025} with bulk transport data for \SI{2}{M} ZnSO$_4$\cite{albright_mutual_1975,purser_transference_1951} shows that at \SI{2}{mA.cm^{-2}} the surface concentration would reach zero only after about \SI{40}{h} of continuous plating, whereas each plating step at \SI{1}{mAh.cm^{-2}} lasts half an hour before the current is reversed.
+Even the rise of $t_+$ from 0.13 to 0.45 reported for a nanodiamond-modified separator\cite{zhang_modulating_2024,zhang_qiuxia_2025} would only move this time further away from the half-hour plating steps.
+% 2 Dec (student's OK): "(own estimate)" brackets replaced by naming the method; values behind it unchanged (~40 h at bulk t+, ~35 h -> ~88 h for t+ 0.13 -> 0.45).
 The classical argument for a higher $t_+$ therefore hardly applies under these conditions, and one separator study diluted the electrolyte to \SI{0.01}{m} to reach a regime in which Sand's time becomes short\cite{su_printingscalable_2022}.
 Dendrites that appear well before Sand's time have been attributed to the interfacial kinetics neglected in the classical model\cite{yang_dendrite_2025} or, at low current densities, to hydrogen evolution and the local precipitation of by-products\cite{rana_electroanalytical_2025}.
 % Candidate primary for the low-current HER claim (Rana AEM refs 56-58, 61, 63): Yang et al., EES 17 (2024) 1975, 10.1039/d3ee04515c. Only its SI read (25 Nov): Fig. S11b gives the H2 volume ratio of the sampled gas, ~60 / 32 / 7.5 / 2 % at 0.05 / 0.2 / 1 / 10 mA cm-2 in 2 M ZnSO4 (gas composition, not a faradaic HER share); main text still to read.
 Moreover, every modification also changes the pore structure, the wettability or the mechanics of the separator.
 The closest attempt to isolate the effect of a surface charge kept the mesopore size of a nanocellulose separator constant and found smoother, more compact zinc deposition with the positively charged version, but its porosity, thickness and tensile strength changed as well\cite{zhang_cationic_2023}.
 For lithium-ion separators, the surface chemistry has been changed at an unchanged microstructure, and simulations attributed the better rate capability mainly to the higher $t_+$\cite{zahn_improving_2016}.
-A comparable separation for zinc separators was not found in the literature reviewed here.
+For zinc separators, a comparable study that changes only the surface chemistry was not found in the literature reviewed here.
 It therefore remains open whether the higher $t_+$ contributes to the longer cycle life of modified separators under the test conditions considered here.
 
 \begin{table}[htbp]
@@ -162,7 +170,7 @@ Improvement factors therefore refer to different baselines, and only comparisons
 The Bruce--Vincent method is taken up again with the results of this work in Chapters~\ref{chap:methods} and~\ref{chap:difficulties}.
 Further trends concern the separator as a component: thinner separators that remain mechanically robust, since the thickness of GF lowers the energy density\cite{nian_advancements_2025,liu_functional_2024}, and fabrication routes that suit continuous production rather than laboratory vacuum filtration or coating\cite{fang_composite_2026}.
 The separator literature thus offers comparisons within individual studies and plausible mechanisms, but it rarely isolates the contribution of a single mechanism.
-The review cited above therefore calls for in situ methods and simulations to explore these mechanisms\cite{gu_role_2025}.
+In situ methods and simulations have therefore been called for to clarify these mechanisms\cite{gu_role_2025}.
 
 \section{Simulation of zinc deposition and separators}
 \label{sec:simulation}
@@ -172,30 +180,34 @@ The review cited above therefore calls for in situ methods and simulations to ex
 % computation-experiment loop); su_yiwen_2023 sec. 3.2.4 = Su SI (3.0 um sieve plate).
 
 Zinc deposition and separators have been simulated at three scales.
-Atomistic calculations, mainly DFT, provide adsorption and desolvation energies and are used in many separator studies to support the proposed mechanisms (Section~\ref{sec:separators}), but in the studies reviewed here they do not provide the parameters of the continuum simulations that accompany them\cite{gou_seaweed-inspired_2025}.
-A recent review names this insufficient coupling of models across scales as an open problem\cite{zheng_interface_2026}.
+Atomistic calculations, mainly DFT, provide adsorption and desolvation energies and are used in many separator studies to support the proposed mechanisms (Section~\ref{sec:separators}), but are not yet linked to the continuum simulations that accompany them\cite{gou_seaweed-inspired_2025}.
+A recent review names this coupling of models across scales as an open problem\cite{zheng_interface_2026}.
 Phase-field models resolve the growth of individual dendrites: a quantitative model for zinc reproduced the measured fractal dimension of zinc deposits\cite{cogswell_quantitative_2015}, and for lithium, a separator represented as an array of inert fibres drawn as circles yielded distinct growth regimes and a critical current density as functions of the pore size\cite{jana_dendrite-separator_2015}.
 Continuum models compute the electric potential and, in the Nernst--Planck form, the ion concentrations in the electrolyte\cite{gou_seaweed-inspired_2025}; they are the type of simulation found in zinc separator studies and the basis of this work.
 
-In these studies, the simulations serve mainly as illustrations.
+In these studies, the simulations serve mainly to visualise the proposed mechanisms.
 Maps of the electric field and the Zn$^{2+}$ concentration are computed around a few protrusions on the zinc surface and compared between the plain and the modified separator\cite{gou_seaweed-inspired_2025}.
-In two studies, the separator was drawn only \SI{3}{\um} thick\cite{su_printingscalable_2022,su_yiwen_2023,gou_seaweed-inspired_2025}, about a hundredth of the thickness of a real GF separator, and in one of them the diffusion coefficients were explicitly chosen so that transport through the modified separator would be faster than through the plain one\cite{gou_seaweed-inspired_2025}, which builds the expected improvement into the inputs.
+In simplified geometries, two studies drew the separator only \SI{3}{\um} thick\cite{su_printingscalable_2022,su_yiwen_2023,gou_seaweed-inspired_2025}, about a hundredth of the thickness of a real GF separator, and one of them set the diffusion coefficients so that transport through the modified separator is faster than through the plain one\cite{gou_seaweed-inspired_2025}, so that this difference enters the model as an input rather than resulting from it.
+% 2 Dec (group C, student's OK): wording softened. Gou SI: geometry "designed according to references"; D values "should satisfy the
+% following requirements: ... (2) the diffusion is better in the separator for the main sample compared to the control sample". Su SI: "simplified model".
 None of the separator and coating studies with continuum simulations checked here reports a mesh study.
 This matters because the field maps rest on local peak values, and at sharp features of the geometry, such as the edge where an electrode meets an insulator, such values can be singular and are reliable only after a grid convergence study\cite{shah_editors_2020}.
 Moreover, a three-dimensional stochastic model of lithium deposition found the inhomogeneity of the electric field to play no significant role compared with the diffusion constant\cite{jang_effect_2021}, which suggests that field maps alone are a weak basis for conclusions about dendrite growth.
 
 Charged pores, which underlie the ion-sieving argument, have been studied in more detail outside the zinc field.
 In alumina membranes with pores of 300 to \SI{400}{nm}, a surface charge controlled copper deposition only above the limiting current in a dilute \SI{10}{mM} CuSO$_4$ electrolyte; below the limiting current it changed the transport resistance by only about \SI{6}{\percent}, which the authors equate with the share of the pore occupied by the electric double layer, and in \SI{1}{M} CuSO$_4$ its effect largely disappeared\cite{han_over-limiting_2014}.
-At the \SI{2}{M} concentration considered here, the Debye length is only about \SI{0.1}{nm} (own estimate for an ideal solution), against micrometre-sized pores in GF\cite{hansen_role_2023}, so that a fixed charge on the fibres or on a modifier can act only in a thin layer at the pore walls, which takes up a far smaller share of the pore than in that experiment.
+At the \SI{2}{M} concentration considered here, the Debye length of an ideal solution is only about \SI{0.1}{nm}\cite{bard_electrochemical_2001}, against micrometre-sized pores in GF\cite{hansen_role_2023}, so that a fixed charge on the fibres or on a modifier can act only in a thin layer at the pore walls, which takes up a far smaller share of the pore than in that experiment.
+% 2 Dec: Debye length from the standard Gouy-Chapman expression for a z:z electrolyte, 1/kappa = 3.04 Angstrom / (z sqrt(C/M)) at 25 C,
+% z = 2, C = 2 M -> 0.107 nm (Bard & Faulkner, 2nd ed., double-layer chapter; book not in full text here, page to be checked).
 Zeta potentials measured on zirconia fibres show a similar trend: in ZnSO$_4$ solutions, the zeta potential rose from \SI{-34.5}{mV} in pure water to \SI{-5.2}{mV} at \SI{50}{mM}, a fortieth of the concentration considered here, which the authors attribute to adsorbed Zn$^{2+}$ that in their interpretation provides a fast path for surface conduction\cite{cha_stable_2024}.
 This is consistent with the small effects of a fixed charge found in the preliminary models of this work (Chapter~\ref{chap:methods}).
 
 The pore structure itself is usually reduced to porosity and tortuosity.
 For lithium-ion separators, these two quantities have been shown to be insufficient, because the connectivity of the pore space determines how strongly concentration gradients are smoothed\cite{lagadec_topological_2018}.
-A model of a GF separator for zinc cells that resolves its pores and couples electrode kinetics with ion transport was not found in the literature reviewed here; the existing model of the host group is discussed in Section~\ref{sec:starting-point}.
+A model of a GF separator for zinc cells that resolves its pores and couples electrode kinetics with ion transport was not found in the literature reviewed here; the existing model of the separator studied in this work is discussed in Section~\ref{sec:starting-point}.
 
-The simulations in the zinc separator literature thus illustrate the proposed mechanisms but do not test them: in the studies reviewed, the inputs are often incomplete or chosen to reproduce the expected result, and neither the mesh dependence nor a quantitative comparison with measurements is reported.
-A continuum model with stated equations, boundary conditions and sourced parameters, a mesh study and a comparison with the measured cell data would therefore already go beyond current practice in this field.
+The simulations in the zinc separator literature thus visualise the proposed mechanisms rather than test them: their inputs are often simplified or partly set by assumption, and mesh studies and quantitative comparisons with measurements are not reported in the studies reviewed.
+A continuum model with stated equations, boundary conditions and sourced parameters, a mesh study and a comparison with the measured cell data would therefore add a step that is not yet common in this field.
 
 \section{Nanodiamonds in zinc batteries}
 \label{sec:nanodiamonds}
@@ -225,7 +237,7 @@ The closest published precedent for the present work is the ND-modified GF separ
 In \SI{2}{M} ZnSO$_4$, Zn$\|$Zn cells with this separator cycled for nearly \SI{1800}{h} at \SI{5}{mA.cm^{-2}} and \SI{1}{mAh.cm^{-2}}, compared with \SI{110}{h} for plain GF.
 The authors attribute this to filled and more uniform pores, a stronger separator, better heat conduction, and hydroxyl and carboxyl groups that are proposed to lower the H$^+$ concentration at the anode and to accelerate the transport and desolvation of Zn$^{2+}$.
 These contributions were not separated, the average pore size from nitrogen adsorption stayed at about \SI{6}{nm}, far below the micrometre-sized pores of GF\cite{hansen_role_2023}, and neither the paper nor the doctoral thesis of its first author reports a zeta potential, a thermal measurement or a simulation\cite{zhang_qiuxia_2025}.
-A pH-buffering effect of ND surface groups (Section~\ref{sec:zn-anode}) was measured in the studies reviewed here only without current\cite{ding_bioinspired_2025,zhu_nanodiamond_2026}, and about \SI{0.3}{mg.cm^{-2}} of NDs\cite{zhang_modulating_2024} with 0.5 to \SI{1.5}{mmol.g^{-1}} of acid groups\cite{kulakova_surface_2004} could neutralise at most the hydroxide formed in about one cycle of \SI{1}{mAh.cm^{-2}} if about \SI{1}{\percent} of the charge goes into hydrogen evolution\cite{rana_electroanalytical_2025} (own estimate).
+A pH-buffering effect of ND surface groups (Section~\ref{sec:zn-anode}) was measured in the studies reviewed here only without current\cite{ding_bioinspired_2025,zhu_nanodiamond_2026}, and about \SI{0.3}{mg.cm^{-2}} of NDs\cite{zhang_modulating_2024} with 0.5 to \SI{1.5}{mmol.g^{-1}} of acid groups\cite{kulakova_surface_2004} could neutralise at most the hydroxide formed in about one cycle of \SI{1}{mAh.cm^{-2}} if about \SI{1}{\percent} of the charge goes into hydrogen evolution\cite{rana_electroanalytical_2025}.
 As at the anode\cite{wang_nanodiamond_2024,liu_multifunctional_2024} and in the electrolyte\cite{zhu_nanodiamond_2026}, an intermediate amount of NDs performed best\cite{zhang_modulating_2024}.
 The study thus shows that NDs on GF can prolong cycling, but not which of the proposed effects is responsible or why larger amounts are less effective.
 
@@ -243,23 +255,23 @@ The study thus shows that NDs on GF can prolong cycling, but not which of the pr
 % Final audit 25 Nov: every sentence checked at its location (table in the session scratchpad); Fig. 2 and 3 rendered and match.
 % GF/D is named in the SI only for cell assembly (sec. 1.1); the ND substrate is "a commercial glass fiber (GF) substrate" (p. 12).
 
-This work builds on a nanodiamond-decorated GF separator (ND@GF) developed in the host group and described in a manuscript that is currently under review\cite{zhang_crystal_2026}.
+This work builds on a nanodiamond-decorated GF separator (ND@GF) developed in the research group in which this work is carried out and described in a manuscript that is currently under review\cite{zhang_crystal_2026}.
 Its NDs are synthesised from low-rank coal by a laser-induced shockwave method of the same group, which yields diamond crystallites of about \SI{5}{nm}\cite{zhang_silicon-mediated_2026}, and are described as oxygen-terminated with exposed (111) facets\cite{zhang_crystal_2026}.
 Vacuum-filtered onto a commercial GF separator, they fill the large voids between the fibres and leave pores smaller than \SI{10}{nm} in electron micrographs, while the measured ionic conductivity rises slightly\cite{zhang_crystal_2026}.
 Under identical conditions in \SI{2}{M} ZnSO$_4$ at \SI{2}{mA.cm^{-2}} and \SI{1}{mAh.cm^{-2}}, the Zn$\|$Zn cell with ND@GF cycled for \SI{3738}{h} without signs of a short circuit, whereas the cell with a plain Whatman GF/D separator short-circuited after about \SI{47}{h}\cite{zhang_crystal_2026}.
 ND@GF also prolonged cycling at ten times this current density, in Zn$\|$Cu cells and in full cells\cite{zhang_crystal_2026}.
 
-The manuscript attributes the improvement to the oxygen-terminated (111) surface of the NDs and, as additional reinforcement, to their hardness\cite{zhang_crystal_2026}.
+So far, the improvement of ND@GF has been attributed mainly to the oxygen-terminated (111) surface of the NDs, with their hardness as an additional reinforcement\cite{zhang_crystal_2026}.
 In this picture, the surface binds Zn$^{2+}$, repels sulfate and speeds up the desolvation of Zn$^{2+}$, which the manuscript supports with DFT calculations, an H-cell test in which less sulfur and more zinc passed through ND@GF, a lower activation energy from impedance spectra at several temperatures and a measured Zn$^{2+}$ transference number of 0.69 instead of 0.51\cite{zhang_crystal_2026}.
 Together, these effects are proposed to make the electric field and the Zn$^{2+}$ flux at the anode more uniform, in line with smoother zinc surfaces after and during cycling, while the hard NDs, which raise the puncture force of the separator, are proposed to act as a barrier against dendrites\cite{zhang_crystal_2026}.
 The manuscript relates the lower hydrogen evolution and corrosion found with ND@GF in voltammetry and Tafel measurements to a suppressed adsorption of sulfate at the ND surface\cite{zhang_crystal_2026}.
 These effects are presented as acting in synergy, and their individual contributions are not quantified\cite{zhang_crystal_2026}.
 
-To visualise the effect of the separator on the electric field near the anode, the manuscript includes COMSOL simulations\cite{zhang_crystal_2026}.
+In the ND@GF study, two COMSOL models were set up to visualise the effect of the separator on the electric field near the anode\cite{zhang_crystal_2026}.
 According to its supporting information, a simplified two-dimensional model is solved for the steady state at a constant cathodic overpotential of \SI{0.5}{V}, with the NDs represented by ``hollow circles'' on the anode-facing side of the GF\cite{zhang_crystal_2026}.
-The model files of the two field maps, which the group made available for this work, solve only for ohmic conduction, without electrode kinetics or ion concentrations, and place a row of circles \SI{1.6}{\um} in diameter along the anode-facing edge of the separator layer, above a zinc surface with semicircular protrusions.
-The NDs thus enter as electrically insulating voids, defined by their size and position alone, and none of the surface properties to which the improvement is attributed is part of the model.
-The maps show a lower peak field at the protrusions with ND@GF at the same fixed overpotential, whereas the cells were cycled at constant current with nucleation overpotentials below \SI{90}{mV}\cite{zhang_crystal_2026}.
+Their model files, which were made available for this work, contain only ohmic conduction, without electrode kinetics or ion concentrations, and place a row of circles \SI{1.6}{\um} in diameter along the anode-facing edge of the separator layer, above a zinc surface with semicircular protrusions.
+The NDs thus enter the model through their size and position as electrically insulating voids, while the surface properties to which the improvement is attributed are not yet included.
+The maps compare both separators at the same fixed overpotential of \SI{0.5}{V} and show a lower peak field at the protrusions with ND@GF, while the cells were cycled at constant current, with nucleation overpotentials below \SI{90}{mV}\cite{zhang_crystal_2026}.
 Which of the proposed mechanisms accounts for the difference between about \SI{47}{h} and \SI{3738}{h} of cycling therefore remains open.
 
 \section{Research gap and approach of this work}
@@ -275,11 +287,11 @@ Studies of modified separators report longer cycle lives than with plain GF but 
 The arguments for ion selectivity in particular have limited scope under the conditions considered here.
 At \SI{2}{mA.cm^{-2}} and \SI{1}{mAh.cm^{-2}}, the classical argument for a higher $t_+$ hardly applies, and in \SI{2}{M} ZnSO$_4$ a fixed charge can act only in a thin layer at the pore walls, while the charge of NDs at this concentration cannot be assumed to be negative (Sections~\ref{sec:separators} to~\ref{sec:nanodiamonds}).
 The simulations that accompany separator studies illustrate the proposed mechanisms rather than test them (Section~\ref{sec:simulation}).
-For NDs on GF, both the published precedent and the separator of the host group attribute a many-fold longer cycle life to several effects that were not separated, and the existing model of the host group represents the NDs as insulating voids in a purely ohmic model at a fixed voltage (Sections~\ref{sec:nanodiamonds} and~\ref{sec:starting-point}).
+For NDs on GF, both the published precedent and the ND@GF study attribute a many-fold longer cycle life to several effects that were not separated, and the existing ND@GF model represents the NDs as insulating voids in a purely ohmic model at a fixed voltage (Sections~\ref{sec:nanodiamonds} and~\ref{sec:starting-point}).
 A continuum model of an ND-modified separator that gives the NDs physical properties, couples electrode kinetics with ion transport at the experimental operating point and weighs the proposed mechanisms against one another was not found in the literature reviewed here.
 
 This work addresses this gap with continuum simulations in COMSOL Multiphysics of symmetric Zn$\|$Zn cells with the plain and the ND-modified separator.
-In contrast to the existing model of the host group, the cells are simulated at constant current at the experimental operating point and over the course of a plating step, electrode kinetics and concentration gradients are solved together with the potential, and the NDs enter with physical properties, such as a fixed charge estimated from their loading and surface chemistry and the pore structure of the ND layer.
-Beyond current practice in separator studies, the equations, boundary conditions and parameters are stated with their sources, the current distribution along the anode is evaluated with quantitative measures and a mesh study instead of colour maps alone, and the models are compared with the measurements of the host group.
-Each mechanism is switched on separately, so that the mechanisms can be compared by how strongly each changes the conditions for zinc deposition at the anode.
+In contrast to the existing ND@GF model, the cells are simulated at constant current at the experimental operating point and over the course of a plating step, electrode kinetics and concentration gradients are solved together with the potential, and the NDs enter with physical properties, such as a fixed charge estimated from their loading and surface chemistry and the pore structure of the ND layer.
+To make the model traceable, the equations, boundary conditions and parameters are stated with their sources, the current distribution along the anode is evaluated with quantitative measures and checked with a mesh study, and the models are compared with the measurements of the ND@GF study.
+Each mechanism is examined first on its own and then in combination, so that their effects on the conditions for zinc deposition at the anode can be compared.
 The simulations are thus used to test the proposed mechanisms rather than to illustrate them.
